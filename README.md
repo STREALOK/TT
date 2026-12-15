@@ -236,3 +236,5 @@ Sammenslåingen kommer etter en senere avstemming av opphav, telleenheter og ove
 ## Historikk
 
 Hver endring er en git-commit, så nettstedets historikk er sin egen journal.
+
+<!-- psst... you found it. Something called MMMATRIX is brewing. Not yet. <3 TT <3 -->
