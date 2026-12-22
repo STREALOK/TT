@@ -367,6 +367,59 @@ class LedgerTests(unittest.TestCase):
             self.assertNotIn(str(path), stderr.getvalue())
             self.assertNotIn("Traceback", stderr.getvalue())
 
+    def test_matrix_is_count_only_and_keeps_issue_open(self):
+        before = copy.deepcopy(self.records)
+        result = track.matrix(track.validate(self.records))
+        self.assertEqual(self.records, before)
+        self.assertEqual(result["issues"], {"by_side_and_status": {"workflow": {"open": 1}},
+                                           "total": 1, "unscored": 1})
+        self.assertEqual(result["trials"]["current"], {"synthetic-fixture": {"pass": 1}})
+        self.assertEqual(result["errors"]["sum_known_counts"], 1)
+        for field in ("id", "owner", "title", "observed", "expected"):
+            self.assertNotIn(self.records[0][field], json.dumps(result))
+        self.assertNotIn("fictional", json.dumps(result))
+
+    def test_matrix_historical_and_live_trials_stay_separate(self):
+        issue, _, trial = self.records
+        issue["revision"] += 1
+        self.records.append(dict(trial, id="TRY-live", use_mode="in-use", issue_revision=2,
+                                 result_scope="in-use-observation", outcome="fail"))
+        result = track.matrix(track.validate(self.records))
+        self.assertEqual(result["trials"]["current"], {"in-use-observation": {"fail": 1}})
+        self.assertEqual(result["trials"]["historical"], {"synthetic-fixture": {"pass": 1}})
+
+    def test_matrix_groups_and_missing_counts(self):
+        original = self.records[1]
+        unknown = dict(original, id="ERR-other", issue_id=None, occurrence_count=None,
+                       count_basis="unknown", dedupe_key="another")
+        self.records.append(unknown)
+        errors = track.matrix(track.validate(self.records))["errors"]
+        self.assertEqual(errors, {"records": 2, "unlinked": 1, "signature_groups": 1,
+                                  "sum_known_counts": 1, "unknown_count_records": 1})
+        unknown["grouping_version"] = "other"
+        self.assertEqual(track.matrix(track.validate(self.records))["errors"]["signature_groups"], 2)
+        self.assertIsNone(track.matrix(track.validate([unknown]))["errors"]["sum_known_counts"])
+        self.assertIsNone(track.matrix([])["errors"]["sum_known_counts"])
+
+    def test_matrix_cli_unicode_and_rejection(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "sample.jsonl"
+            self.records[0]["title"] = "line\u2028separator\u2029kept"
+            path.write_bytes(json.dumps(self.records[0], ensure_ascii=False).encode("utf-8") + b"\r\n")
+            stdout = io.StringIO()
+            with contextlib.redirect_stdout(stdout):
+                self.assertEqual(track.main(["matrix", str(path)]), 0)
+            self.assertEqual(json.loads(stdout.getvalue())["issues"]["total"], 1)
+            self.records[0]["title"] = "canary\ud800"
+            for bad in (json.dumps(self.records[0]), '{"canary":' + "9" * 6000 + "}", '{"canary":1,"canary":1}'):
+                path.write_text(bad, encoding="utf-8")
+                out, err = io.StringIO(), io.StringIO()
+                with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+                    self.assertEqual(track.main(["matrix", str(path)]), 2)
+                self.assertEqual(out.getvalue(), "")
+                self.assertNotIn("canary", err.getvalue())
+                self.assertNotIn("Traceback", err.getvalue())
+
 
 if __name__ == "__main__":
     unittest.main()

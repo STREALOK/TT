@@ -1,4 +1,4 @@
-dictionary: 8 entries (HUMAN.md 4, FORMAL.md 2, MATH.md 2); confirmed 7/8; digest 8cf463098d46343b
-OK: every entry parses, no duplicates, every Confirmed term has its owner, every look-alike has its crosswalk
-dictionary: 14 entries (TT-COLLECTED.md); confirmed 14/14; digest d59fc1525d4c9ae1
-OK: every entry parses, no duplicates, every Confirmed term has its owner, every look-alike has its crosswalk
+dictionary: 8 entries (HUMAN.md 4, FORMAL.md 2, MATH.md 2); confirmed 7/8; digest 1b348e1cb4598ae6
+OK: entries parsed, names unique, required fields present, stem crosswalks checked
+dictionary: 14 entries (TT-COLLECTED.md); confirmed 14/14; digest 41da761e822718a3
+OK: entries parsed, names unique, required fields present, stem crosswalks checked

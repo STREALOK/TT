@@ -3,7 +3,7 @@
 Fourteen terms from the vocabulary this project actually runs on, each with the public wording its author approved
 on 3 October 2026. The owner statements are the author's; the private record behind them (dates, who said what to
 whom) stays private, so each `owner` line here cites that record by kind, not by pointer. Two terms the author holds
-back for now are left out on purpose. Delete this file or keep it; the checker reads it only with `--with`.
+back for now are left out on purpose. Delete this file or keep it; the checker reads it separately with `--only optional/TT-COLLECTED.md`.
 
 - **TT** (aka: Three Tree Tenets) [Confirmed] — three tenets: Do unto others, as you wish done to yourself; Interconnectivity; Awareness plus Retention.
   - owner: the author's own statement of the three, in the first post

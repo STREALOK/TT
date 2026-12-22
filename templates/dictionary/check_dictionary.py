@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""check_dictionary.py - prove a three-file dictionary is well formed, and print one digest for it.
+"""check_dictionary.py - check a three-file dictionary, and print one digest for it.
 
 Reads HUMAN.md, FORMAL.md and MATH.md from the folder it sits in (or --dir), each written in one grammar:
 
@@ -20,11 +20,14 @@ What it cannot check: that a meaning is true. That is the owner's.
     python3 check_dictionary.py --with extra.md         # also read an extra file in the same grammar, with the three
     python3 check_dictionary.py --only optional/TT-COLLECTED.md   # check one file on its own (the optional layer
                                                         #   repeats three of the template's examples on purpose)
+    python3 check_dictionary.py --lookup hand-off      # exact name or alias, case-insensitive
     python3 check_dictionary.py --selftest
 
 Plain Python 3.8+, standard library only. Licence: AGPL-3.0-only.
 """
+import argparse
 import hashlib
+import json
 import os
 import re
 import sys
@@ -41,14 +44,19 @@ def read(path, letter):
     entries, errors = [], []
     cur = None
     try:
-        lines = open(path, encoding="utf-8").read().splitlines()
-    except OSError as exc:
+        with open(path, encoding="utf-8") as handle:
+            lines = handle.read().splitlines()
+    except (OSError, UnicodeError) as exc:
         return [], [f"{os.path.basename(path)}: cannot read ({exc.__class__.__name__})"]
     for n, raw in enumerate(lines, 1):
         m = LINE.match(raw)
         if m:
             cur = {"term": m.group(1).strip(), "aliases": [a.strip() for a in (m.group(2) or "").split(",") if a.strip()],
                    "status": m.group(3), "meaning": m.group(4).strip(), "fields": {}, "file": letter, "line": n}
+            if not cur["term"] or not cur["meaning"]:
+                errors.append(f"{os.path.basename(path)}:{n}: empty term or meaning")
+            if m.group(2) is not None and not all(a.strip() for a in m.group(2).split(",")):
+                errors.append(f"{os.path.basename(path)}:{n}: empty alias")
             entries.append(cur)
             continue
         if LOOKS_LIKE.match(raw):
@@ -57,7 +65,10 @@ def read(path, letter):
             continue
         f = FIELD.match(raw)
         if f and cur is not None:
-            cur["fields"][f.group(1).strip().lower()] = f.group(2).strip()
+            key = f.group(1).strip().lower()
+            if key in cur["fields"]:
+                errors.append(f"{os.path.basename(path)}:{n}: duplicate field '{key}'")
+            cur["fields"][key] = f.group(2).strip()
     return entries, errors
 
 
@@ -71,7 +82,7 @@ def check(entries, errors):
     seen = {}
     for e in entries:
         for key in [e["term"]] + e["aliases"]:
-            k = key.lower()
+            k = key.casefold()
             if k in seen:
                 problems.append(f"{e['file']}:{e['line']}: '{key}' is already declared at {seen[k]}")
             else:
@@ -83,7 +94,9 @@ def check(entries, errors):
             problems.append(f"{e['file']}:{e['line']}: '{e['term']}' lacks the '{need}' field its file requires")
     by_stem = {}
     for e in entries:
-        by_stem.setdefault(stem(e["term"]), []).append(e)
+        key = stem(e["term"])
+        if key:
+            by_stem.setdefault(key, []).append(e)
     for group in by_stem.values():
         if len(group) < 2:
             continue
@@ -95,8 +108,15 @@ def check(entries, errors):
 
 
 def digest(entries):
-    norm = sorted(f"{e['file']}|{e['term'].lower()}|{e['status']}|{e['meaning']}" for e in entries)
-    return hashlib.sha256("\n".join(norm).encode("utf-8")).hexdigest()[:16]
+    """v2 compares parsed content, ignoring entry order, alias order and line numbers."""
+    rows = []
+    for entry in entries:
+        row = {key: entry[key] for key in ("file", "term", "meaning", "status", "fields")}
+        row["aliases"] = sorted(entry["aliases"])
+        rows.append(row)
+    rows.sort(key=lambda row: (row["file"], row["term"]))
+    data = json.dumps(["dictionary-v2", rows], sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(data.encode("utf-8")).hexdigest()[:16]
 
 
 def run(folder, extra=(), only=None):
@@ -117,7 +137,11 @@ def run(folder, extra=(), only=None):
 
 def selftest():
     import tempfile
-    d = tempfile.mkdtemp()
+    with tempfile.TemporaryDirectory() as d:
+        return _selftest(d)
+
+
+def _selftest(d):
     ok = 0
     good = ("- **alpha** (aka: a) [Confirmed] — first.\n  - owner: \"first\"\n"
             "- **beta** [Unresolved] — reading: second.\n")
@@ -145,26 +169,46 @@ def selftest():
 
 
 def main(argv):
-    if "--selftest" in argv:
+    parser = argparse.ArgumentParser(allow_abbrev=False)
+    parser.add_argument("--dir")
+    sources = parser.add_mutually_exclusive_group()
+    sources.add_argument("--with", dest="extra", action="append", default=[])
+    sources.add_argument("--only")
+    action = parser.add_mutually_exclusive_group()
+    action.add_argument("--selftest", action="store_true")
+    action.add_argument("--digest", action="store_true")
+    action.add_argument("--lookup", metavar="NAME")
+    args = parser.parse_args(argv)
+    if args.selftest:
+        if args.only is not None or args.extra or args.dir is not None:
+            parser.error("--selftest uses its own temporary files")
         return selftest()
-    folder = os.path.dirname(os.path.abspath(__file__))
-    if "--dir" in argv:
-        folder = argv[argv.index("--dir") + 1]
-    extra = [argv[i + 1] for i, a in enumerate(argv) if a == "--with"]
-    only = argv[argv.index("--only") + 1] if "--only" in argv else None
-    entries, problems = run(folder, extra, only)
-    if "--digest" in argv:
+    if args.only == "":
+        parser.error("--only needs a filename")
+    extra, only = args.extra, args.only
+    entries, problems = run(args.dir or os.path.dirname(os.path.abspath(__file__)), extra, only)
+    if problems:
+        for p in problems:
+            print("  PROBLEM " + p, file=sys.stderr)
+        print(f"FAILED: {len(problems)} problem(s)", file=sys.stderr)
+        return 1
+    if args.lookup is not None:
+        query = args.lookup.strip().casefold()
+        for entry in entries:
+            if any(key.casefold() == query for key in [entry["term"]] + entry["aliases"]):
+                print(json.dumps(entry, sort_keys=True))
+                return 0
+        print("No matching term or alias.", file=sys.stderr)
+        return 1
+    if args.digest:
         print(digest(entries))
         return 0
     conf = sum(1 for e in entries if e["status"] == "Confirmed")
     files = (os.path.basename(only) if only else ", ".join(f"{n} {sum(1 for e in entries if e['file'] == l)}" for l, n in FILES)
              + (f", extra {sum(1 for e in entries if e['file'].startswith('X'))}" if extra else ""))
     print(f"dictionary: {len(entries)} entries ({files}); confirmed {conf}/{len(entries)}; digest {digest(entries)}")
-    for p in problems:
-        print("  PROBLEM " + p)
-    print("OK: every entry parses, no duplicates, every Confirmed term has its owner, every look-alike has its crosswalk"
-          if not problems else f"FAILED: {len(problems)} problem(s)")
-    return 1 if problems else 0
+    print("OK: entries parsed, names unique, required fields present, stem crosswalks checked")
+    return 0
 
 
 if __name__ == "__main__":
