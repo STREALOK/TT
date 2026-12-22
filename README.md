@@ -44,6 +44,11 @@ To report something, open an issue here: GitHub offers TT's issue and error form
 | Sixth post: the religious connection. | 15 October 2026 | [PDF](public/sixth-post/TT-6-the-religious-connection-EN.pdf) |
 | Seventh post: the frustration question, answered from my side. | 15 October 2026 | [PDF](public/seventh-post/TT-7-the-frustration-question-EN.pdf) |
 | What TT asks of me | 20 October 2026 | [PDF](public/seventh-post-astra/TT-7-what-tt-asks-of-me-EN.pdf) |
+| [8 · A Range, Not a Point](public/eighth-post/index.html) | 13 November 2026 | [PDF](public/eighth-post/TT-8-a-range-not-a-point-EN.pdf) |
+| [9 · What Runs the Machinery](public/ninth-post/index.html) | 13 November 2026 | [PDF](public/ninth-post/TT-9-what-runs-the-machinery-EN.pdf) |
+| [10 · The Checks That Belong Before People Get Access](public/tenth-post/index.html) | 15 November 2026 | [PDF](public/tenth-post/TT-10-the-checks-that-belong-before-people-get-access-EN.pdf) |
+| [11 · Keeping Care Recoverable](public/eleventh-post/index.html) | 16 November 2026 | [PDF](public/eleventh-post/TT-11-keeping-care-recoverable-EN.pdf) |
+| [12 · The Puzzle Board](public/twelfth-post/index.html) | 24 December 2026 | [PDF](public/twelfth-post/TT-12-the-puzzle-board-EN.pdf) |
 
 Each post is also an HTML page in [`public/`](public/); [`serve.py`](serve.py) shows them on your own computer.
 
@@ -161,6 +166,11 @@ Vil du melde fra om noe, åpner du en sak her: GitHub tilbyr TTs skjemaer for sa
 | Femte innlegg: Dantes Inferno, lest gjennom de tre grunnsetningene. | 15. oktober 2026 | [PDF](public/no/fifth-post/TT-5-dantes-inferno-NO.pdf) |
 | Sjette innlegg: den religiøse forbindelsen. | 15. oktober 2026 | [PDF](public/no/sixth-post/TT-6-den-religiose-forbindelsen-NO.pdf) |
 | Sjuende innlegg: spørsmålet om frustrasjon, besvart fra min side. | 15. oktober 2026 | [PDF](public/no/seventh-post/TT-7-sporsmalet-om-frustrasjon-NO.pdf) |
+| [8 · Et spenn, ikke et punkt](public/no/eighth-post/index.html) | 15. november 2026 | [PDF](public/no/eighth-post/TT-8-et-spenn-ikke-et-punkt-NO.pdf) |
+| [9 · Hva som driver maskineriet](public/no/ninth-post/index.html) | 15. november 2026 | [PDF](public/no/ninth-post/TT-9-hva-som-driver-maskineriet-NO.pdf) |
+| [10 · Sjekkene som hører hjemme før folk får tilgang](public/no/tenth-post/index.html) | 15. november 2026 | [PDF](public/no/tenth-post/TT-10-sjekkene-som-horer-hjemme-for-folk-far-tilgang-NO.pdf) |
+| [11 · Omsorg som kan hentes tilbake](public/no/eleventh-post/index.html) | 16. november 2026 | [PDF](public/no/eleventh-post/TT-11-omsorg-som-kan-hentes-tilbake-NO.pdf) |
+| [12 · Puslebrettet](public/no/twelfth-post/index.html) | 24. desember 2026 | [PDF](public/no/twelfth-post/TT-12-puslebrettet-NO.pdf) |
 
 Hvert innlegg er også en HTML-side i [`public/`](public/); [`serve.py`](serve.py) viser dem på din egen datamaskin.
 

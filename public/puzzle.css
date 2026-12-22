@@ -1,0 +1,49 @@
+.puzzle { overflow-wrap: anywhere; }
+.puzzle h2 { margin: 1.6em 0 .65em; }
+.puzzle h3 { margin: 1.4em 0 .6em; }
+.puzzle .boardbox { overflow-x:auto; margin:1.5rem 0; }
+.board { width:100%; border-collapse:collapse; font-size:.86em; text-align:left; line-height:1.35; }
+.board caption { text-align:left; margin-bottom:.7em; color:var(--violet); font-size:1.12em; }
+.board td,.board th { border-bottom:1px solid var(--rule); padding:.65em .45em; vertical-align:top; }
+.board thead th { border-top:2px solid var(--accent); color:var(--accent); }
+.board tr:nth-child(even) { background:color-mix(in srgb, var(--accent) 5%, transparent); }
+.puzzle .closing { border-left:3px solid var(--violet); padding:.25em 1em; font-size:1.12em; color:var(--accent); }
+.puzzle .sources li { margin:0 0 .25em; }
+.puzzle .credit { padding-top:.8em; border-top:1px solid var(--rule); font-size:.9em; }
+@media screen and (max-width:50em) {
+  body:has(.puzzle) .knob { position:static; margin:.6rem auto; max-width:94%; justify-content:center; }
+  body:has(.puzzle) main { padding-top:1rem; }
+}
+@media screen {
+  .puzzle { container-type:inline-size; }
+  @container (max-width:34em) {
+    .puzzle .board, .puzzle tbody, .puzzle tr, .puzzle th, .puzzle td {display:block;}
+    .puzzle thead {position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden;}
+    .puzzle .board tbody tr {border-top:1px solid var(--accent);padding:.8em .5em;}
+    .puzzle .board td, .puzzle .board th {border:0;padding:.22em 0;}
+    .puzzle .board td::before {content:attr(data-label) " · "; color:var(--muted);}
+  }
+}
+@media print {
+  @page {size:A4; margin:18mm 19mm 19mm;}
+  :root, :root[data-theme] {--bg:white;--accent:#255b47;--text:#1b2320;--muted:#425349;--violet:#684779;--rule:#c1d1c9;color-scheme:only light;font-size:11.2pt;}
+  body, :root[data-font] body {font:11.2pt/1.42 "Liberation Serif",Georgia,serif;}
+  main {max-width:none;margin:0;padding:0;text-shadow:none!important;}
+  nav, .pdf, .knob, .licence, main > footer {display:none;}
+  h1 {font-size:26pt;}
+  .puzzle h2 {font-size:18pt;margin:12pt 0 6pt;}
+  .puzzle h3 {font-size:14pt;margin:8pt 0 5pt;}
+  .puzzle p, .puzzle ul, .puzzle ol {margin:0 0 8pt;}
+  .puzzle li {margin:0 0 4pt;break-inside:avoid;}
+  .puzzle .boardbox {overflow:visible;margin:11pt 0;}
+  .puzzle .board {font:10.25pt/1.26 "Liberation Sans",sans-serif;}
+  .puzzle .board td, .puzzle .board th {padding:5.5pt;}
+  .puzzle .sheet + .sheet {break-before:page;}
+  .puzzle .sheet > :first-child {margin-top:0;}
+  .puzzle .sheet {break-inside:avoid;}
+  .puzzle .sheet > p {orphans:2;widows:2;}
+  .puzzle .sheet:nth-child(3) .closing {font-size:1.04em;}
+  .puzzle .page-label {font:9pt "Liberation Sans",sans-serif;letter-spacing:.12em;}
+  .puzzle .credit {margin-top:12pt;}
+  .puzzle a {color:inherit;text-decoration-color:#99b6a7;}
+}
