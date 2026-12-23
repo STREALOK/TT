@@ -51,8 +51,20 @@ Each post is also an HTML page in [`public/`](public/); [`serve.py`](serve.py) s
 
 Two of the systems TT runs on, shipped bare so anyone can copy and run them. Both are plain Python with nothing to install; each folder has its own README, a checker with a self-test, and an optional layer of worked examples kept apart from the bare files.
 
-- [templates/dictionary/](templates/dictionary/): one vocabulary kept from three sides (human, formal, mathematical), one rule (a term is Confirmed only when its owner has stated it plainly), and `check_dictionary.py`, which proves the files are well formed and prints one digest two people can compare. The optional layer is a screened extract of TT's own dictionary.
+- [templates/dictionary/](templates/dictionary/): one vocabulary kept from three sides (human, formal, mathematical), one rule (a term is Confirmed only when its owner has stated it plainly), and `check_dictionary.py`, which checks entries, looks up names and aliases, and prints a digest including the owner statements. The optional layer is a screened extract of TT's own dictionary.
 - [templates/issue-error-tracking/](templates/issue-error-tracking/): issues, observed errors, fix trials and record changes kept as separate records, a weighted triage score with its dimensions in the open, and `track.py`, which validates a ledger and builds local or public reports. English and Norwegian forms (`ISSUE-RECORD.md`, `ERROR-RECORD.md`, `RAPPORTSKJEMA-NO.md`), the reporting policy (`ISSUE-POLICY.md`, `FEIL-OG-SAKSPOLITIKK-NO.md`), and a fictional example in `optional/`.
+
+Try both from the repository root with Python 3.12 or later.
+
+~~~sh
+python templates/dictionary/check_dictionary.py --lookup hand-off
+python templates/issue-error-tracking/track.py matrix templates/issue-error-tracking/optional/example.jsonl
+~~~
+
+The example shows why a passing test can leave an issue open. The Matrix command
+reads one local ledger. The historical registers below have separate sources.
+Run `python tools/check_templates.py` in a clean checkout with LF line endings to
+compare the shipped examples and package hashes.
 
 ## The matrix at a glance
 
@@ -170,8 +182,20 @@ Hver norsk utgave har en egen del om hvordan den ble oversatt.
 
 To av systemene TT bygger på, levert nakne så hvem som helst kan kopiere og kjøre dem. Begge er ren Python uten noe å installere; hver mappe har sin egen README, en sjekker med selvtest og et valgfritt lag med gjennomarbeidede eksempler, holdt adskilt fra de nakne filene.
 
-- [templates/dictionary/](templates/dictionary/): ett ordforråd holdt fra tre sider (menneskelig, formell, matematisk), én regel (et ord er bekreftet først når eieren har sagt det rett ut), og `check_dictionary.py`, som beviser at filene er riktig formet og skriver ut én kontrollsum to personer kan sammenligne. Det valgfrie laget er et filtrert utdrag av TTs egen ordbok.
+- [templates/dictionary/](templates/dictionary/): ett ordforråd holdt fra tre sider (menneskelig, formell, matematisk), én regel (et ord er bekreftet først når eieren har sagt det rett ut), og `check_dictionary.py`, som kontrollerer oppføringer, slår opp ord og aliaser og skriver ut en kontrollsum som også dekker eierens utsagn. Det valgfrie laget er et filtrert utdrag av TTs egen ordbok.
 - [templates/issue-error-tracking/](templates/issue-error-tracking/): saker, observerte feil, utbedringsforsøk og endringer i registeret holdt som hver sin post, en vektet prioritering med dimensjonene i det åpne, og `track.py`, som kontrollerer en logg og bygger lokale eller offentlige rapporter. Skjemaer på engelsk og norsk (`ISSUE-RECORD.md`, `ERROR-RECORD.md`, `RAPPORTSKJEMA-NO.md`), retningslinjene for rapportering (`ISSUE-POLICY.md`, `FEIL-OG-SAKSPOLITIKK-NO.md`), og et oppdiktet eksempel i `optional/`.
+
+Prøv begge fra rotmappen med Python 3.12 eller nyere.
+
+~~~sh
+python templates/dictionary/check_dictionary.py --lookup hand-off
+python templates/issue-error-tracking/track.py matrix templates/issue-error-tracking/optional/example.jsonl
+~~~
+
+Eksemplet viser hvorfor en sak kan stå åpen selv om en test er bestått.
+Kommandoen `matrix` leser én lokal logg. De historiske registrene nedenfor har egne kilder.
+Kjør `python tools/check_templates.py` i en uendret kopi med LF-linjeskift
+for å kontrollere eksemplene og kontrollsummene i pakken.
 
 ## Matrisen i korte trekk
 

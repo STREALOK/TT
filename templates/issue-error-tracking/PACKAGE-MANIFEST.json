@@ -4,13 +4,13 @@
   "files": [
     {
       "path": "README.md",
-      "bytes": 2565,
-      "sha256": "ac6a375d1ef1838c839b46c10d1d4c4e712c3a711eb411f81e1b6d62c4aa2a97"
+      "bytes": 3345,
+      "sha256": "4032b0c541a38b4b28525bf27e57efca5af3e9577827b702066d63ddadc84c1b"
     },
     {
       "path": "SCHEMA.md",
-      "bytes": 6597,
-      "sha256": "af1b18f19e1f78cf6b69bb2781f466c0ff5437ba6d76f68f2d60f43f4d003c4f"
+      "bytes": 7781,
+      "sha256": "4fb23c55f0222071fb6c98954d4ca84f1e891c72b3bee6dc67312776272bb522"
     },
     {
       "path": "SCORING.md",
@@ -64,13 +64,13 @@
     },
     {
       "path": "track.py",
-      "bytes": 29683,
-      "sha256": "1255e397493752f2762783f4e8bdc925c4310d7e5a1ab14a6394cb6c992b634f"
+      "bytes": 31569,
+      "sha256": "e623ced9a6298ec35f04f3de6774b62e4fdd231e35551744196451b741e268ba"
     },
     {
       "path": "test_track.py",
-      "bytes": 18298,
-      "sha256": "9531b45ddb6021d59f9310cc81f5fdd38ad2c9dec267e61cf877422d8c68afa1"
+      "bytes": 21625,
+      "sha256": "10890e962b5d8107ce2102f24bfac819d108eb71f2b940d75321d0875cfb4b87"
     },
     {
       "path": "ledger.jsonl",
@@ -121,6 +121,16 @@
       "path": "optional/screened-fictional-example.jsonl",
       "bytes": 3011,
       "sha256": "7c35e1c5920203b6f5e49ad2238fb2a7ecd55551c714b7344c047983bf153a72"
+    },
+    {
+      "path": "ISSUE-POLICY.md",
+      "bytes": 3643,
+      "sha256": "7feb22257d2c06536a2dd692ffbbe9502042b70e267e14bea1b1d9dddef57264"
+    },
+    {
+      "path": "FEIL-OG-SAKSPOLITIKK-NO.md",
+      "bytes": 3203,
+      "sha256": "183adc78641817f8b156a6b641fb8eab716bb9673f129a82315dc698ed098f13"
     }
   ],
   "private_live_records_included": false,
