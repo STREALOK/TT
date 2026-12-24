@@ -52,6 +52,7 @@ def string(value, where, nullable=False, empty=False):
         return
     require(type(value) is str and len(value) <= MAX_TEXT and (empty or value.strip()),
             where + ": expected bounded text")
+    require(not any("\ud800" <= c <= "\udfff" for c in value), where + ": invalid Unicode")
     require(not any(ord(c) < 32 and c not in "\n\r\t" for c in value),
             where + ": control character")
 
@@ -360,7 +361,7 @@ def load(path):
         data = handle.read(MAX_BYTES + 1)
     require(len(data) <= MAX_BYTES, "file size limit exceeded")
     try:
-        lines = data.decode("utf-8").splitlines()
+        lines = data.decode("utf-8").split("\n")
     except UnicodeError:
         raise LedgerError("ledger is not UTF-8") from None
     records = []
@@ -371,7 +372,9 @@ def load(path):
         try:
             record = json.loads(line, object_pairs_hook=no_duplicates,
                                 parse_constant=lambda _: (_ for _ in ()).throw(LedgerError("nonfinite JSON number")))
-        except (json.JSONDecodeError, RecursionError):
+        except LedgerError:
+            raise
+        except (ValueError, RecursionError):
             raise LedgerError("invalid JSON record") from None
         records.append(record)
     return validate(records)
@@ -405,6 +408,42 @@ def warnings(records):
         if re.search(r"(?i)(?:[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}|[A-Z]:\\\\|(?:api[_-]?key|password|secret)\s*[:=])", text):
             result.append(rid + ": possible private text; heuristic warning only")
     return result
+
+
+def matrix(records):
+    """Aggregate validated records. Export only fixed vocabulary and counts."""
+    issues = {r["id"]: r for r in records if r["type"] == "issue"}
+    errors = [r for r in records if r["type"] == "error"]
+    by_side = {}
+    for issue in issues.values():
+        row = by_side.setdefault(issue["system_side"], {})
+        status = issue["status"]
+        row[status] = row.get(status, 0) + 1
+
+    trials = {"current": {}, "historical": {}}
+    for r in records:
+        if r["type"] != "trial":
+            continue
+        current = r["issue_revision"] == issues[r["issue_id"]]["revision"]
+        row = trials["current" if current else "historical"].setdefault(r["result_scope"], {})
+        outcome = r["outcome"]
+        row[outcome] = row.get(outcome, 0) + 1
+
+    known = [r["occurrence_count"] for r in errors if r["occurrence_count"] is not None]
+    return {
+        "format": "issue-matrix/1",
+        "records": len(records),
+        "issues": {"total": len(issues), "by_side_and_status": by_side,
+                   "unscored": sum(score(i)["weight"] is None for i in issues.values())},
+        "errors": {"records": len(errors),
+                   "unlinked": sum(r["issue_id"] is None for r in errors),
+                   "signature_groups": len({(r["grouping_version"], r["signature"]) for r in errors}),
+                   "sum_known_counts": sum(known) if known else None,
+                   "unknown_count_records": len(errors) - len(known)},
+        "trials": trials,
+        "transitions": sum(r["type"] == "transition" for r in records),
+        "warning_count": len(warnings(records)),
+    }
 
 
 def literal(text):
@@ -510,7 +549,7 @@ def example_records():
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
-    for command in ("check", "score", "report", "digest"):
+    for command in ("check", "score", "report", "digest", "matrix"):
         cmd = sub.add_parser(command)
         cmd.add_argument("ledger")
         if command == "check":
@@ -537,6 +576,8 @@ def main(argv=None):
         if args.command == "check":
             validate(records, load(args.baseline) if args.baseline else None)
             print(json.dumps({"records": len(records), "warnings": warnings(records)}))
+        elif args.command == "matrix":
+            print(json.dumps(matrix(records), sort_keys=True, indent=2))
         elif args.command == "score":
             print(json.dumps({r["id"]: score(r) for r in records if r["type"] == "issue"}))
         elif args.command == "digest":

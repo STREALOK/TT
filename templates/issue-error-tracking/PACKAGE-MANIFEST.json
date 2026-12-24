@@ -4,13 +4,13 @@
   "files": [
     {
       "path": "README.md",
-      "bytes": 2937,
-      "sha256": "3b2a71bc946edf2200dec1364ddf86b5f6e1a04dca7f74bb6c53468e5079ccf3"
+      "bytes": 3913,
+      "sha256": "2dbf08d65ecd4b11e2bb6408aa1e618475a5cc4175f7c76054056c0a626abd3f"
     },
     {
       "path": "SCHEMA.md",
-      "bytes": 6597,
-      "sha256": "af1b18f19e1f78cf6b69bb2781f466c0ff5437ba6d76f68f2d60f43f4d003c4f"
+      "bytes": 7927,
+      "sha256": "92a6411a6cdd5663d10c3347bc81226e9f7f07e0be7790dee28b96d71d9464dc"
     },
     {
       "path": "SCORING.md",
@@ -63,24 +63,14 @@
       "sha256": "1de0e3c1c07b72c1b42eecdd7ff73fd2ec9564dde885526b103a3480bfd2a5bc"
     },
     {
-      "path": "ISSUE-POLICY.md",
-      "bytes": 3643,
-      "sha256": "7feb22257d2c06536a2dd692ffbbe9502042b70e267e14bea1b1d9dddef57264"
-    },
-    {
-      "path": "FEIL-OG-SAKSPOLITIKK-NO.md",
-      "bytes": 3203,
-      "sha256": "183adc78641817f8b156a6b641fb8eab716bb9673f129a82315dc698ed098f13"
-    },
-    {
       "path": "track.py",
-      "bytes": 29683,
-      "sha256": "1255e397493752f2762783f4e8bdc925c4310d7e5a1ab14a6394cb6c992b634f"
+      "bytes": 32170,
+      "sha256": "cdb2e2b87da0c064a2cc921c416140fab82b27f1b54ccef4cb5b5f3239115d85"
     },
     {
       "path": "test_track.py",
-      "bytes": 18298,
-      "sha256": "9531b45ddb6021d59f9310cc81f5fdd38ad2c9dec267e61cf877422d8c68afa1"
+      "bytes": 22050,
+      "sha256": "146b388c174f686be208664fd06425ba0a16d0eeec55f21e7c5a9942670499eb"
     },
     {
       "path": "ledger.jsonl",
@@ -131,6 +121,16 @@
       "path": "optional/screened-fictional-example.jsonl",
       "bytes": 3011,
       "sha256": "7c35e1c5920203b6f5e49ad2238fb2a7ecd55551c714b7344c047983bf153a72"
+    },
+    {
+      "path": "ISSUE-POLICY.md",
+      "bytes": 3643,
+      "sha256": "7feb22257d2c06536a2dd692ffbbe9502042b70e267e14bea1b1d9dddef57264"
+    },
+    {
+      "path": "FEIL-OG-SAKSPOLITIKK-NO.md",
+      "bytes": 3203,
+      "sha256": "183adc78641817f8b156a6b641fb8eab716bb9673f129a82315dc698ed098f13"
     }
   ],
   "private_live_records_included": false,

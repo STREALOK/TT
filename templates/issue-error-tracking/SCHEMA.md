@@ -125,3 +125,22 @@ private owner/title/steps/origin. Fixed issue excerpts are omitted. Human
 review of public_summary is still necessary; quotation/origin omission cannot
 be inferred from its semantic content by this tool.
 
+
+## Reading the local Matrix
+
+`matrix FILE` validates the selected ledger and prints `issue-matrix/1` JSON.
+It accepts no public mode. It outputs counts and fixed labels, leaving out
+record identifiers, signatures, descriptions, provenance and warning text.
+
+- `issues.by_side_and_status` counts each issue once. An absent cell means zero
+  records in this file. `unscored` counts issues missing a weight input.
+- `errors.records` counts observation records. `unlinked` counts those with no
+  issue. A signature group is a distinct (grouping_version, signature) pair.
+  `sum_known_counts` adds declared counts and is null when none are known.
+  `unknown_count_records` counts the remaining records. Windows can overlap,
+  so this sum cannot establish the number of distinct incidents.
+- `trials.current` and `trials.historical` separate matching and earlier issue
+  revisions. Each counts all trial records by result scope and outcome. A row
+  can contain both passes and failures. Acceptance still follows the ledger rules.
+- `transitions` counts recorded changes. `warning_count` counts warnings.
+  Run `check FILE` privately to investigate. The Matrix leaves the ledger untouched.
