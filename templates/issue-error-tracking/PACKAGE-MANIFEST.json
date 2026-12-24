@@ -4,13 +4,13 @@
   "files": [
     {
       "path": "README.md",
-      "bytes": 3913,
-      "sha256": "2dbf08d65ecd4b11e2bb6408aa1e618475a5cc4175f7c76054056c0a626abd3f"
+      "bytes": 3832,
+      "sha256": "fadf072b939a0e6ffe6aeaa833681a3f495fa84d40e99b140240c35b13eefbc1"
     },
     {
       "path": "SCHEMA.md",
-      "bytes": 7927,
-      "sha256": "92a6411a6cdd5663d10c3347bc81226e9f7f07e0be7790dee28b96d71d9464dc"
+      "bytes": 7781,
+      "sha256": "4fb23c55f0222071fb6c98954d4ca84f1e891c72b3bee6dc67312776272bb522"
     },
     {
       "path": "SCORING.md",
@@ -64,13 +64,13 @@
     },
     {
       "path": "track.py",
-      "bytes": 32170,
-      "sha256": "cdb2e2b87da0c064a2cc921c416140fab82b27f1b54ccef4cb5b5f3239115d85"
+      "bytes": 31569,
+      "sha256": "e623ced9a6298ec35f04f3de6774b62e4fdd231e35551744196451b741e268ba"
     },
     {
       "path": "test_track.py",
-      "bytes": 22050,
-      "sha256": "146b388c174f686be208664fd06425ba0a16d0eeec55f21e7c5a9942670499eb"
+      "bytes": 21625,
+      "sha256": "10890e962b5d8107ce2102f24bfac819d108eb71f2b940d75321d0875cfb4b87"
     },
     {
       "path": "ledger.jsonl",
