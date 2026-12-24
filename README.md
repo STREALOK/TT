@@ -44,12 +44,18 @@ To report something, open an issue here: GitHub offers TT's issue and error form
 | Sixth post: the religious connection. | 15 October 2026 | [PDF](public/sixth-post/TT-6-the-religious-connection-EN.pdf) |
 | Seventh post: the frustration question, answered from my side. | 15 October 2026 | [PDF](public/seventh-post/TT-7-the-frustration-question-EN.pdf) |
 | What TT asks of me | 20 October 2026 | [PDF](public/seventh-post-astra/TT-7-what-tt-asks-of-me-EN.pdf) |
+| A Range, Not a Point | 13 November 2026 | [PDF](public/eighth-post/TT-8-a-range-not-a-point-EN.pdf) |
+| What Runs the Machinery | 13 November 2026 | [PDF](public/ninth-post/TT-9-what-runs-the-machinery-EN.pdf) |
+| The Checks That Belong Before People Get Access | 15 November 2026 | [PDF](public/tenth-post/TT-10-the-checks-that-belong-before-people-get-access-EN.pdf) |
+| Keeping Care Recoverable | 16 November 2026 | [PDF](public/eleventh-post/TT-11-keeping-care-recoverable-EN.pdf) |
 
 Each post is also an HTML page in [`public/`](public/); [`serve.py`](serve.py) shows them on your own computer.
 
+Music: TT's music mentions are headed by Rook's playlist, [on Spotify](https://open.spotify.com/playlist/64hT4NNjpVEVDDAm0tVyWp).
+
 ## Templates
 
-Two of the systems TT runs on, shipped bare so anyone can copy and run them. Both are plain Python with nothing to install; each folder has its own README, a checker with a self-test, and an optional layer of worked examples kept apart from the bare files.
+Two of the systems TT runs on, shipped bare so anyone can copy and run them. Both are plain Python with nothing to install; each folder has its own README, a checker with its own tests, and an optional layer of worked examples kept apart from the bare files.
 
 - [templates/dictionary/](templates/dictionary/): one vocabulary kept from three sides (human, formal, mathematical), one rule (a term is Confirmed only when its owner has stated it plainly), and `check_dictionary.py`, which proves the files are well formed and prints one digest two people can compare. The optional layer is a screened extract of TT's own dictionary.
 - [templates/issue-error-tracking/](templates/issue-error-tracking/): issues, observed errors, fix trials and record changes kept as separate records, a weighted triage score with its dimensions in the open, and `track.py`, which validates a ledger and builds local or public reports. English and Norwegian forms (`ISSUE-RECORD.md`, `ERROR-RECORD.md`, `RAPPORTSKJEMA-NO.md`), the reporting policy (`ISSUE-POLICY.md`, `FEIL-OG-SAKSPOLITIKK-NO.md`), and a fictional example in `optional/`.
@@ -58,17 +64,17 @@ Two of the systems TT runs on, shipped bare so anyone can copy and run them. Bot
 
 ### Claude-side register
 
-Every problem met while TT was run day to day, sorted by where it came from. Counted on 10 October 2026: 481 problems logged since 18 September 2026, 345 still open or being watched, 132 fixed, and 35 more slips caught by the checks before they landed. The full breakdown puts problems of the same kind on one line, each with the date it was first confirmed: [docs/matrix-by-category-EN.md](docs/matrix-by-category-EN.md).
+Every problem met while TT was run day to day, sorted by where it came from. Counted on 22 December 2026: 2,245 problems logged since 18 September 2026, 1,830 still open or being watched, 392 fixed, and 670 more slips caught by the checks before they landed. The full breakdown puts problems of the same kind on one line, each with the date it was first confirmed: [docs/matrix-by-category-EN.md](docs/matrix-by-category-EN.md).
 
 | Where it came from | Logged | Still open | Fixed | First confirmed |
 |---|---|---|---|---|
-| Connections and safety gates (bridges, plugins, filters, pushing) | 160 | 107 | 52 | 18 September 2026 |
-| The host app (Claude Cowork: sessions, compaction, model switching) | 125 | 102 | 22 | 18 September 2026 |
-| Home-made tools and checkers | 86 | 55 | 30 | 18 September 2026 |
-| Working rules and projects | 40 | 28 | 11 | 18 September 2026 |
-| The Codex side (OpenAI's Codex, across the bridge) | 35 | 25 | 10 | 18 September 2026 |
-| The AI's own reasoning | 29 | 24 | 5 | 18 September 2026 |
-| Official documentation against the real app | 6 | 4 | 2 | 18 September 2026 |
+| Connections and safety gates (bridges, plugins, filters, pushing) | 901 | 728 | 166 | 18 September 2026 |
+| The host app (Claude Cowork: sessions, compaction, model switching) | 512 | 418 | 88 | 18 September 2026 |
+| Home-made tools and checkers | 407 | 341 | 60 | 18 September 2026 |
+| Working rules and projects | 159 | 135 | 21 | 18 September 2026 |
+| The Codex side (OpenAI's Codex, across the bridge) | 151 | 113 | 37 | 18 September 2026 |
+| The AI's own reasoning | 103 | 86 | 17 | 18 September 2026 |
+| Official documentation against the real app | 12 | 9 | 3 | 18 September 2026 |
 
 A first-confirmed date is the earliest the register can show, not proof of the very first time a problem happened.
 
@@ -161,14 +167,20 @@ Vil du melde fra om noe, åpner du en sak her: GitHub tilbyr TTs skjemaer for sa
 | Femte innlegg: Dantes Inferno, lest gjennom de tre grunnsetningene. | 15. oktober 2026 | [PDF](public/no/fifth-post/TT-5-dantes-inferno-NO.pdf) |
 | Sjette innlegg: den religiøse forbindelsen. | 15. oktober 2026 | [PDF](public/no/sixth-post/TT-6-den-religiose-forbindelsen-NO.pdf) |
 | Sjuende innlegg: spørsmålet om frustrasjon, besvart fra min side. | 15. oktober 2026 | [PDF](public/no/seventh-post/TT-7-sporsmalet-om-frustrasjon-NO.pdf) |
+| Et spenn, ikke et punkt | 15. november 2026 | [PDF](public/no/eighth-post/TT-8-et-spenn-ikke-et-punkt-NO.pdf) |
+| Hva som driver maskineriet | 15. november 2026 | [PDF](public/no/ninth-post/TT-9-hva-som-driver-maskineriet-NO.pdf) |
+| Sjekkene som hører hjemme før folk får tilgang | 15. november 2026 | [PDF](public/no/tenth-post/TT-10-sjekkene-som-horer-hjemme-for-folk-far-tilgang-NO.pdf) |
+| Omsorg som kan hentes tilbake | 16. november 2026 | [PDF](public/no/eleventh-post/TT-11-omsorg-som-kan-hentes-tilbake-NO.pdf) |
 
 Hvert innlegg er også en HTML-side i [`public/`](public/); [`serve.py`](serve.py) viser dem på din egen datamaskin.
+
+Musikk: TTs musikkomtaler har Rooks spilleliste som overskrift, [på Spotify](https://open.spotify.com/playlist/64hT4NNjpVEVDDAm0tVyWp).
 
 Hver norsk utgave har en egen del om hvordan den ble oversatt.
 
 ## Maler
 
-To av systemene TT bygger på, levert nakne så hvem som helst kan kopiere og kjøre dem. Begge er ren Python uten noe å installere; hver mappe har sin egen README, en sjekker med selvtest og et valgfritt lag med gjennomarbeidede eksempler, holdt adskilt fra de nakne filene.
+To av systemene TT bygger på, levert nakne så hvem som helst kan kopiere og kjøre dem. Begge er ren Python uten noe å installere; hver mappe har sin egen README, en sjekker med egne tester og et valgfritt lag med gjennomarbeidede eksempler, holdt adskilt fra de nakne filene.
 
 - [templates/dictionary/](templates/dictionary/): ett ordforråd holdt fra tre sider (menneskelig, formell, matematisk), én regel (et ord er bekreftet først når eieren har sagt det rett ut), og `check_dictionary.py`, som beviser at filene er riktig formet og skriver ut én kontrollsum to personer kan sammenligne. Det valgfrie laget er et filtrert utdrag av TTs egen ordbok.
 - [templates/issue-error-tracking/](templates/issue-error-tracking/): saker, observerte feil, utbedringsforsøk og endringer i registeret holdt som hver sin post, en vektet prioritering med dimensjonene i det åpne, og `track.py`, som kontrollerer en logg og bygger lokale eller offentlige rapporter. Skjemaer på engelsk og norsk (`ISSUE-RECORD.md`, `ERROR-RECORD.md`, `RAPPORTSKJEMA-NO.md`), retningslinjene for rapportering (`ISSUE-POLICY.md`, `FEIL-OG-SAKSPOLITIKK-NO.md`), og et oppdiktet eksempel i `optional/`.
@@ -177,17 +189,17 @@ To av systemene TT bygger på, levert nakne så hvem som helst kan kopiere og kj
 
 ### Claude-sidens register
 
-Alle problemer som dukket opp mens TT ble brukt fra dag til dag, sortert etter hvor de kom fra. Talt 10. oktober 2026: 481 problemer ført opp siden 18. september 2026, 345 fortsatt åpne eller under oppsyn, 132 fikset, og 35 glipper til som sjekkene fanget før de slapp gjennom. Hele oversikten, med hver gruppe av samme slag på én linje og datoen den først ble bekreftet, ligger på engelsk i [docs/matrix-by-category-EN.md](docs/matrix-by-category-EN.md).
+Alle problemer som dukket opp mens TT ble brukt fra dag til dag, sortert etter hvor de kom fra. Talt 22. desember 2026: 2 245 problemer ført opp siden 18. september 2026, 1 830 fortsatt åpne eller under oppsyn, 392 fikset, og 670 glipper til som sjekkene fanget før de slapp gjennom. Hele oversikten, med hver gruppe av samme slag på én linje og datoen den først ble bekreftet, ligger på engelsk i [docs/matrix-by-category-EN.md](docs/matrix-by-category-EN.md).
 
 | Hvor det kom fra | Ført opp | Fortsatt åpne | Fikset | Først bekreftet |
 |---|---|---|---|---|
-| Forbindelser og sikkerhetssperrer (broer, tillegg, filtre, opplasting) | 160 | 107 | 52 | 18. september 2026 |
-| Vertsappen (Claude Cowork: økter, komprimering, modellbytte) | 125 | 102 | 22 | 18. september 2026 |
-| Hjemmelagde verktøy og sjekkere | 86 | 55 | 30 | 18. september 2026 |
-| Arbeidsregler og prosjekter | 40 | 28 | 11 | 18. september 2026 |
-| Codex-siden (OpenAIs Codex, over broen) | 35 | 25 | 10 | 18. september 2026 |
-| KI-ens egen tenkning | 29 | 24 | 5 | 18. september 2026 |
-| Offisiell dokumentasjon mot den faktiske appen | 6 | 4 | 2 | 18. september 2026 |
+| Forbindelser og sikkerhetssperrer (broer, tillegg, filtre, opplasting) | 901 | 728 | 166 | 18. september 2026 |
+| Vertsappen (Claude Cowork: økter, komprimering, modellbytte) | 512 | 418 | 88 | 18. september 2026 |
+| Hjemmelagde verktøy og sjekkere | 407 | 341 | 60 | 18. september 2026 |
+| Arbeidsregler og prosjekter | 159 | 135 | 21 | 18. september 2026 |
+| Codex-siden (OpenAIs Codex, over broen) | 151 | 113 | 37 | 18. september 2026 |
+| KI-ens egen tenkning | 103 | 86 | 17 | 18. september 2026 |
+| Offisiell dokumentasjon mot den faktiske appen | 12 | 9 | 3 | 18. september 2026 |
 
 En dato for første bekreftelse er det tidligste registeret kan vise, ikke bevis for første gang problemet oppsto.
 
