@@ -25,12 +25,18 @@ Public report generation writes a local file. It requires current recorded
 screening, which is evidence of review, not authenticated human authority.
 
 ## Files
-SCHEMA.md gives exact fields and CLI. ISSUE-RECORD.md and ERROR-RECORD.md are
-complete English forms; RAPPORTSKJEMA-NO.md supplies Norwegian forms.
+SCHEMA.md gives exact fields and CLI; SCHEMA.json holds the same schema in
+machine form. ISSUE-RECORD.md and ERROR-RECORD.md are complete English forms;
+RAPPORTSKJEMA-NO.md supplies Norwegian forms. GITHUB-ISSUE-REPORT.md and
+GITHUB-ERROR-REPORT.md are the same two forms as GitHub issue templates.
+ISSUE-POLICY.md and FEIL-OG-SAKSPOLITIKK-NO.md are the reporting policy in
+English and Norwegian.
 SCORING.md, WORKFLOW.md and PUBLICATION-SCREENING.md explain the lifecycle.
 FIRST-POST-EN.md and FIRST-POST-NO.md are prepared explanatory copy.
-optional/ holds only fictional examples. tests/ holds root's actual test
-results and sample reports once verified.
+optional/ holds only fictional examples. tests/ holds the results of the
+template's own test run and two sample reports. PACKAGE-MANIFEST.json lists
+every other file with its size and SHA-256, so a copy can be compared with
+this release.
 
 For this template, ledger.jsonl is the chosen structured source; reports are
 derived. Use one writer and retained baselines. This version supplies validation

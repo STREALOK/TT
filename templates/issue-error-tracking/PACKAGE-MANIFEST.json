@@ -4,8 +4,8 @@
   "files": [
     {
       "path": "README.md",
-      "bytes": 2565,
-      "sha256": "ac6a375d1ef1838c839b46c10d1d4c4e712c3a711eb411f81e1b6d62c4aa2a97"
+      "bytes": 2937,
+      "sha256": "3b2a71bc946edf2200dec1364ddf86b5f6e1a04dca7f74bb6c53468e5079ccf3"
     },
     {
       "path": "SCHEMA.md",
@@ -61,6 +61,16 @@
       "path": "GITHUB-ERROR-REPORT.md",
       "bytes": 1226,
       "sha256": "1de0e3c1c07b72c1b42eecdd7ff73fd2ec9564dde885526b103a3480bfd2a5bc"
+    },
+    {
+      "path": "ISSUE-POLICY.md",
+      "bytes": 3643,
+      "sha256": "7feb22257d2c06536a2dd692ffbbe9502042b70e267e14bea1b1d9dddef57264"
+    },
+    {
+      "path": "FEIL-OG-SAKSPOLITIKK-NO.md",
+      "bytes": 3203,
+      "sha256": "183adc78641817f8b156a6b641fb8eab716bb9673f129a82315dc698ed098f13"
     },
     {
       "path": "track.py",
