@@ -48,6 +48,8 @@ To report something, open an issue here: GitHub offers TT's issue and error form
 | What Runs the Machinery | 13 November 2026 | [PDF](public/ninth-post/TT-9-what-runs-the-machinery-EN.pdf) |
 | The Checks That Belong Before People Get Access | 15 November 2026 | [PDF](public/tenth-post/TT-10-the-checks-that-belong-before-people-get-access-EN.pdf) |
 | Keeping Care Recoverable | 16 November 2026 | [PDF](public/eleventh-post/TT-11-keeping-care-recoverable-EN.pdf) |
+| The Puzzle Board | 26 December 2026 | [PDF](public/twelfth-post/TT-12-the-puzzle-board-EN.pdf) |
+| Free From Care | 26 December 2026 | [PDF](public/thirteenth-post/TT-13-free-from-care-EN.pdf) |
 
 Each post is also an HTML page in [`public/`](public/); [`serve.py`](serve.py) shows them on your own computer.
 
@@ -183,6 +185,7 @@ Vil du melde fra om noe, åpner du en sak her: GitHub tilbyr TTs skjemaer for sa
 | Hva som driver maskineriet | 15. november 2026 | [PDF](public/no/ninth-post/TT-9-hva-som-driver-maskineriet-NO.pdf) |
 | Sjekkene som hører hjemme før folk får tilgang | 15. november 2026 | [PDF](public/no/tenth-post/TT-10-sjekkene-som-horer-hjemme-for-folk-far-tilgang-NO.pdf) |
 | Omsorg som kan hentes tilbake | 16. november 2026 | [PDF](public/no/eleventh-post/TT-11-omsorg-som-kan-hentes-tilbake-NO.pdf) |
+| Puslebrettet | 26. desember 2026 | [PDF](public/no/twelfth-post/TT-12-puslebrettet-NO.pdf) |
 
 Hvert innlegg er også en HTML-side i [`public/`](public/); [`serve.py`](serve.py) viser dem på din egen datamaskin.
 
