@@ -50,6 +50,7 @@ To report something, open an issue here: GitHub offers TT's issue and error form
 | Keeping Care Recoverable | 16 November 2026 | [PDF](public/eleventh-post/TT-11-keeping-care-recoverable-EN.pdf) |
 | The Puzzle Board | 26 December 2026 | [PDF](public/twelfth-post/TT-12-the-puzzle-board-EN.pdf) |
 | Free From Care | 26 December 2026 | [PDF](public/thirteenth-post/TT-13-free-from-care-EN.pdf) |
+| What Are We Keeping Safe? | 26 December 2026 | [PDF](public/thirteenth-post-keeping-safe/TT-13-what-are-we-keeping-safe-EN.pdf) |
 
 Each post is also an HTML page in [`public/`](public/); [`serve.py`](serve.py) shows them on your own computer.
 
